@@ -25,7 +25,7 @@ h1{font-size:clamp(40px,6vw,76px);line-height:1;font-weight:700;letter-spacing:-
 h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:22px;line-height:1.2;font-weight:600}
 a{color:inherit}
-a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
 .in{max-width:1200px;margin:auto}
 nav{display:flex;align-items:center;gap:20px;padding:16px max(5vw,16px)}
@@ -43,14 +43,23 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,2vw,24px);align-items:stretch}
 .demo svg{display:block;width:100%;height:auto}
 .phone{background:var(--ink);padding:9px;border-radius:32px;display:flex;flex-direction:column}
-.phone>svg{border-radius:24px}
+.shot{position:relative;overflow:hidden;background:#222}
+.tall{aspect-ratio:9/16}.wide{aspect-ratio:16/9}
+.phone .shot{border-radius:24px}
+.stack{position:absolute;inset:0 0 auto;aspect-ratio:9/16;transition:transform .6s}
+.tall .stack{inset:0;aspect-ratio:auto}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.stack img.on{opacity:1}
+.shot>svg{position:absolute;inset:0}
 .phone i{width:clamp(36px,5vw,58px);aspect-ratio:1;margin:auto;border-radius:50%;background:#ff3b30;border:3px solid var(--ink);box-shadow:0 0 0 3px #fff}
-#frame{touch-action:none;cursor:ns-resize}
+#frame{touch-action:none;cursor:ns-resize;transition:transform .6s}
+.held #frame,.held .stack{transition:none}
 .out{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.out svg{border-radius:10px;border:4px solid var(--ink)}
+.out .shot{border-radius:10px;border:4px solid var(--ink)}
 .out .v{width:52%}
 figcaption{font-weight:600;font-size:15px;line-height:1.3;margin-top:6px}
 .move{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.move button{min-width:92px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
 input[type=range]{flex:1;accent-color:var(--ink);height:44px;margin:0}
 .dark{background:var(--ink);color:#fff}
 .wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,64px)}
@@ -66,59 +75,24 @@ li p{margin-top:4px;max-width:52ch}
 .end{text-align:center}.end .lead{margin-inline:auto}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:20px max(5vw,16px);background:var(--ink);color:#c4c4c4;font-size:15px}
 @media(max-width:860px){.hero .in,.green .in{grid-template-columns:minmax(0,1fr)}.demo{max-width:560px}}
-@media(max-width:640px){.wins{grid-template-columns:minmax(0,1fr);gap:36px}nav .how{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){.move{flex-wrap:wrap;gap:0 14px}.move label{flex:0 0 100%}.wins{grid-template-columns:minmax(0,1fr);gap:36px}nav .how{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stack,.stack img,#frame{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2b6fd6"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient>
-<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1fa3b8"/><stop offset="1" stop-color="#0c5f86"/></linearGradient>
-<symbol id="scene" viewBox="0 0 1080 1920">
-<path fill="url(#sky)" d="M0 0h1080v1130H0z"/>
-<circle cx="835" cy="300" r="105" fill="#fff3c4"/>
-<path fill="#fff" opacity=".9" d="M70 330q20-70 100-60 50-80 140-30 90-10 95 90z"/>
-<path fill="#fff" opacity=".75" d="M690 560q15-50 75-42 40-60 110-22 75-5 80 64z"/>
-<path fill="#7fb6d9" d="M0 960q170-150 340-60t300-50 440 60v230H0z"/>
-<path fill="#4f8fb8" d="M0 1040q220-110 470-30t610-60v190H0z"/>
-<path fill="url(#sea)" d="M0 1100h1080v400H0z"/>
-<g fill="none" stroke="#bdeef2" stroke-width="7" stroke-linecap="round" opacity=".7"><path d="M60 1190h130M850 1170h150M900 1290h110M90 1330h90M30 1420h170M830 1410h190"/></g>
-<path fill="#fff" d="M95 1085 175 930v155zM185 1085V960l62 125z"/><path fill="#d8432b" d="M75 1095h190l-32 42H108z"/>
-<path fill="#e9c58a" d="M0 1460q300-60 560-20t520-10v490H0z"/>
-<path fill="#d3a964" d="M0 1640q320-70 620-10t460-20v310H0z"/>
-<ellipse cx="560" cy="1800" rx="290" ry="38" fill="#a87d3f"/>
-<path fill="#22305c" d="M420 1330h270l-22 460H572l-18-300-28 300h-92z"/>
-<path fill="#fff" d="M425 1770h112v42H400q0-34 25-42zM572 1770h108q30 8 30 42H572z"/>
-<path fill="#b5442f" d="M695 1000q90-60 130-205l62 22q-34 190-168 290z"/>
-<path fill="#8a5233" d="m822 800 14-70q-12-62 12-66 12 0 14 34 10-52 28-46 14 6 6 50 22-34 34-22 8 12-16 60l-30 78z"/>
-<path fill="#e25a3c" d="M400 1000q20-52 100-62h110q86 8 106 62l-10 370H410z"/>
-<path fill="#b5442f" d="M400 1000q-70 120-66 330l64 6q8-140 42-220z"/>
-<path fill="#8a5233" d="M334 1326h64l-6 62q-30 26-54 0z"/>
-<path fill="#c94b30" d="M610 938q86 8 106 62l-10 370h-96z"/>
-<path fill="#6f3f26" d="M506 850h100v100q-50 50-100 0z"/>
-<circle cx="556" cy="690" r="168" fill="#1c1210"/><circle cx="420" cy="760" r="78" fill="#1c1210"/><circle cx="692" cy="760" r="78" fill="#1c1210"/><circle cx="455" cy="600" r="80" fill="#1c1210"/><circle cx="655" cy="600" r="80" fill="#1c1210"/>
-<path fill="#8a5233" d="M448 720q0-110 108-110t108 110q0 160-108 170-108-10-108-170z"/>
-<path fill="#1c1210" d="M440 720q10-130 116-130t116 130q-60-30-90-78-50 60-142 78z"/>
-<g fill="#1c1210"><circle cx="512" cy="752" r="11"/><circle cx="602" cy="752" r="11"/></g>
-<path fill="none" stroke="#1c1210" stroke-width="7" stroke-linecap="round" d="M494 722q18-12 36-2M584 720q18-10 36 2"/>
-<path fill="#fff" d="M508 806q49 16 98 0-8 46-49 46t-49-46z"/>
-</symbol>
-</defs>
-</svg>
 <nav><b>DoubleShot, Natural Look</b><a class="how" href="#how">How it works</a><a href="/" hreflang="sv" lang="sv">Svenska</a></nav>
 <main>
 <section class="band hero"><div class="in">
 <div><h1>Film once. Post everywhere.</h1><p class="lead">You get a vertical video for TikTok, Reels and Shorts and a horizontal one for YouTube. Both from the same take.</p><div class="stores" role="group" aria-label="Download"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Coming soon to</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Coming soon to</small><b>Android</b></span></span></div></div>
-<div class="demo">
-<div class="phone" id="phone"><svg viewBox="0 0 1080 1920" role="img" aria-label="A person waving on a beach, with a green frame for vertical video and an orange frame for horizontal"><use href="#scene"/>
-<rect x="9" y="9" width="1062" height="1902" rx="40" fill="none" stroke="#00ff88" stroke-width="18"/>
-<g id="frame"><rect x="9" y="9" width="1062" height="589" rx="20" fill="transparent" stroke="#ffaa00" stroke-width="18"/><rect x="480" y="500" width="120" height="98" rx="24" fill="#ffaa00"/><path d="m510 540 30-20 30 20M510 558l30 20 30-20" fill="none" stroke="#0a0a0a" stroke-width="10"/></g></svg><i></i></div>
+<div class="demo" id="demo">
+<div class="phone"><div class="shot tall" role="img" aria-label="Young people having fun together, with a green frame for the vertical video and an orange frame for the horizontal one"><div class="stack"><img class=on alt="" src="/img/1.webp" data-focus="37"><img alt="" data-src="/img/4.webp" data-focus="32"><img alt="" data-src="/img/3.webp" data-focus="42"><img alt="" data-src="/img/2.webp" data-focus="50"><img alt="" data-src="/img/5.webp" data-focus="28"></div>
+<svg viewBox="0 0 1080 1920" aria-hidden="true"><rect x="9" y="9" width="1062" height="1902" rx="40" fill="none" stroke="#00ff88" stroke-width="18"/>
+<g id="frame"><rect x="9" y="9" width="1062" height="589" rx="20" fill="transparent" stroke="#ffaa00" stroke-width="18"/><rect x="480" y="500" width="120" height="98" rx="24" fill="#ffaa00"/><path d="m510 540 30-20 30 20M510 558l30 20 30-20" fill="none" stroke="#0a0a0a" stroke-width="10"/></g></svg></div><i></i></div>
 <div class="out">
-<figure class="v"><svg viewBox="0 0 1080 1920" role="img" aria-label="The vertical video"><use href="#scene"/></svg><figcaption>TikTok, Reels, Shorts</figcaption></figure>
-<figure><svg id="wide" viewBox="0 460 1080 607.5" role="img" aria-label="The horizontal video"><use href="#scene" width="1080" height="1920"/></svg><figcaption>YouTube</figcaption></figure>
+<figure class="v"><div class="shot tall" role="img" aria-label="The vertical video"><div class="stack"><img class=on alt="" src="/img/1.webp" data-focus="37"><img alt="" data-src="/img/4.webp" data-focus="32"><img alt="" data-src="/img/3.webp" data-focus="42"><img alt="" data-src="/img/2.webp" data-focus="50"><img alt="" data-src="/img/5.webp" data-focus="28"></div></div><figcaption>TikTok, Reels, Shorts</figcaption></figure>
+<figure><div class="shot wide" role="img" aria-label="The horizontal video"><div class="stack" id="wide"><img class=on alt="" src="/img/1.webp" data-focus="37"><img alt="" data-src="/img/4.webp" data-focus="32"><img alt="" data-src="/img/3.webp" data-focus="42"><img alt="" data-src="/img/2.webp" data-focus="50"><img alt="" data-src="/img/5.webp" data-focus="28"></div></div><figcaption>YouTube</figcaption></figure>
 </div>
-<label class="move" for="focus">Move the orange frame<input id="focus" type="range" min="0" max="100" value="35"></label>
+<div class="move"><label for="focus">Move the orange frame</label><input id="focus" type="range" min="0" max="100" value="35"><button id="pause" type="button" data-pause="Pause" data-play="Play" hidden>Pause</button></div>
 </div>
 </div></section>
 <section class="band dark"><div class="in"><h2>More posted. Same time on camera.</h2><div class="wins">
@@ -133,18 +107,22 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
 </ol></div></section>
 <section class="band end"><div class="in"><h2>Your next video becomes two.</h2><p class="lead">DoubleShot is on its way to iPhone and Android.</p><div class="stores" role="group" aria-label="Download"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Coming soon to</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Coming soon to</small><b>Android</b></span></span></div></div></section>
 </main>
-<footer><span>© 2026 DoubleShot, Natural Look</span><span>doubleshot.pro</span></footer>
+<footer><span>© 2026 DoubleShot, Natural Look</span><span>The people in the pictures are made with AI.</span></footer>
 <script>
 {
-const range=document.getElementById('focus'),frame=document.getElementById('frame'),wide=document.getElementById('wide'),phone=document.getElementById('phone');
-const free=1920-607.5;
-const draw=()=>{const y=free*range.value/100;frame.setAttribute('transform',`translate(0 ${y})`);wide.setAttribute('viewBox',`0 ${y} 1080 607.5`)};
-range.addEventListener('input',draw);
-let from=null;
-frame.addEventListener('pointerdown',e=>{e.preventDefault();from={y:e.clientY,v:+range.value};frame.setPointerCapture(e.pointerId)});
-frame.addEventListener('pointermove',e=>{if(!from)return;const h=phone.firstElementChild.getBoundingClientRect().height;range.value=from.v+(e.clientY-from.y)/h*1920/free*100;draw()});
-for(const n of ['pointerup','pointercancel'])frame.addEventListener(n,()=>from=null);
-draw();
+const id=n=>document.getElementById(n),range=id('focus'),frame=id('frame'),wide=id('wide'),pause=id('pause');
+const stacks=[...document.querySelectorAll('.stack')],slides=[...stacks[0].children],free=1920-607.5;
+let now=0,timer=null,from=null;
+const draw=()=>{const y=free*range.value/100;frame.style.transform=`translateY(${y}px)`;wide.style.transform=`translateY(${-y/19.2}%)`};
+const show=n=>{now=n%slides.length;for(const s of stacks)[...s.children].forEach((el,i)=>{el.classList.toggle('on',i===now);if((i===now||i===(now+1)%slides.length)&&el.dataset.src){el.src=el.dataset.src;delete el.dataset.src}});range.value=slides[now].dataset.focus;draw()};
+const run=on=>{clearInterval(timer);timer=on?setInterval(()=>{const next=slides[(now+1)%slides.length];if(!document.hidden&&next.complete)show(now+1)},3500):null;pause.textContent=on?pause.dataset.pause:pause.dataset.play};
+pause.hidden=false;
+pause.addEventListener('click',()=>{if(timer)run(false);else{show(now+1);run(true)}});
+range.addEventListener('input',()=>{run(false);draw()});
+frame.addEventListener('pointerdown',e=>{e.preventDefault();run(false);id('demo').classList.add('held');from={y:e.clientY,v:+range.value};frame.setPointerCapture(e.pointerId)});
+frame.addEventListener('pointermove',e=>{if(!from)return;const h=frame.ownerSVGElement.getBoundingClientRect().height;range.value=from.v+(e.clientY-from.y)/h*1920/free*100;draw()});
+for(const n of ['pointerup','pointercancel'])frame.addEventListener(n,()=>{from=null;id('demo').classList.remove('held')});
+show(0);run(!matchMedia('(prefers-reduced-motion:reduce)').matches);
 }
 </script>
 </body>
