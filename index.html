@@ -80,13 +80,35 @@ input[type=range]{flex:1;accent-color:var(--ink);height:44px;margin:0}
 .big{display:block;font-size:clamp(44px,5.4vw,72px);font-weight:700;line-height:1;margin-bottom:18px;color:var(--green)}
 .wins div:nth-child(2) .big{color:var(--orange)}.wins div:nth-child(3) .big{color:#fff}
 .green{background:var(--green)}
-.green .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px)}
+.green .in{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(28px,7vw,110px);align-items:center}
+.green ol{margin-top:clamp(20px,3vw,40px)}
+.film{display:grid;justify-items:center;gap:16px}
+.film .phone{padding:10px;border-radius:52px;width:100%;max-width:330px}
+.film video{display:block;width:100%;height:auto;border-radius:42px;background:var(--ink)}
+.film button{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+li{transition:opacity .3s}
+ol.live li:not(.now){opacity:.72}
+ol.live li.now h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.pic{height:clamp(250px,25vw,320px);display:flex;align-items:flex-end;gap:12px;margin-bottom:28px}
+.pic .shot{border-radius:14px;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img.face{object-position:50% 44%}
+.pic b{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.72);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.mini{height:100%;aspect-ratio:.5;padding:7px;border-radius:26px;background:#2a2a2a}
+.mini .shot{flex:1;min-height:0;border-radius:20px}
+.mini i{width:30px;margin:8px auto 3px;border-color:#2a2a2a;box-shadow:0 0 0 2px #fff}
+.pair .tall{height:86%}
+.pair .wide{flex:1;border:0}
+.same2 .tall{flex:1;height:100%;aspect-ratio:auto;max-width:160px}
 ol{list-style:none;padding:0}
 li{padding:22px 0;border-top:2px solid var(--ink)}
 li:last-child{border-bottom:2px solid var(--ink)}
 li p{margin-top:4px;max-width:52ch}
 .end{text-align:center}.end .lead{margin-inline:auto}
-footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:20px max(5vw,16px);background:var(--ink);color:#c4c4c4;font-size:15px}
+.name{font-weight:700;font-size:20px;margin-bottom:10px}
+.wait{display:inline-flex;align-items:center;gap:10px;min-height:60px;margin-top:28px;padding:0 30px;border-radius:30px;background:var(--ink);color:#fff;font-size:20px;font-weight:600;text-decoration:none}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:20px max(5vw,16px);background:var(--ink);color:#c4c4c4;font-size:15px}
 @media(max-width:860px){.hero .in,.green .in,.same .in{grid-template-columns:minmax(0,1fr)}.turn{max-width:320px;width:100%}.demo{max-width:560px}}
 @media(max-width:640px){.move{flex-wrap:wrap;gap:0 14px}.move label{flex:0 0 100%}.wins{grid-template-columns:minmax(0,1fr);gap:36px}nav .how{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stack,.stack img,#frame,.card,.keys em{transition:none}}
@@ -96,7 +118,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
 <nav><b>DoubleShot, Natural Look</b><a class="how" href="#how">Så fungerar det</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 <main>
 <section class="band hero"><div class="in">
-<div><h1>Filma en gång. Posta överallt.</h1><p class="lead">Du får en stående video till TikTok, Reels och Shorts och en liggande till YouTube. Båda från samma tagning.</p><div class="stores" role="group" aria-label="Ladda ner"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Kommer snart till</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Kommer snart till</small><b>Android</b></span></span></div></div>
+<div><h1>Filma en gång. Posta överallt.</h1><p class="lead">Du får en stående video till TikTok, Reels och Shorts, och en liggande till YouTube. Båda från samma tagning.</p><div class="stores" role="group" aria-label="Ladda ner"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Kommer snart till</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Kommer snart till</small><b>Android</b></span></span></div></div>
 <div class="demo" id="demo">
 <div class="phone"><div class="shot tall" role="img" aria-label="Unga människor som har roligt tillsammans, med en grön ram för stående video och en orange ram för liggande"><div class="stack"><img class=on alt="" src="/img/1.webp" data-focus="37"><img alt="" data-src="/img/4.webp" data-focus="32"><img alt="" data-src="/img/3.webp" data-focus="42"><img alt="" data-src="/img/2.webp" data-focus="50"><img alt="" data-src="/img/5.webp" data-focus="28"></div>
 <svg viewBox="0 0 1080 1920" aria-hidden="true"><rect x="9" y="9" width="1062" height="1902" rx="40" fill="none" stroke="#00ff88" stroke-width="18"/>
@@ -110,19 +132,19 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
 </div></section>
 <section class="band same"><div class="in">
 <div class="turn" id="turn" role="img" aria-label="En telefon som filmar en ung kvinna. Kameran vänds till frontkameran och hon ser likadan ut."><div class="phone"><div class="shot tall card"><img class="on" src="/img/back.webp" alt="" loading="lazy"><img src="/img/front.webp" alt="" loading="lazy"><b data-back="Bakkamera" data-front="Frontkamera">Bakkamera</b></div><div class="keys"><span></span><i></i><em>Vänd</em></div></div></div>
-<div><h2>Vänd kameran mot dig själv. Se likadan ut.</h2><p class="lead">Samma ansikte, samma färg och samma skärpa i båda kamerorna. Tryck på Vänd mitt i filmen och fortsätt prata. Natural Look gör resten.</p><button id="again" type="button">Vänd kameran</button><p class="small">Bilden är en illustration gjord med AI.</p></div>
+<div><p class="name">Natural Look</p><h2>Se dig själv på samma sätt.</h2><p class="lead">Oavsett om du använder främre eller bakre kameran. Slut på ”jag ser annorlunda ut i selfiekameran”.</p><button id="again" type="button">Vänd kameran</button><p class="small">Bilden är en illustration gjord med AI.</p></div>
 </div></section>
 <section class="band dark"><div class="in"><h2>Mer publicerat. Samma tid framför kameran.</h2><div class="wins">
-<div><span class="big">1</span><h3>En tagning räcker</h3><p>Du behöver inte göra om samma sak en gång till med telefonen på sidan. Det bästa ögonblicket finns i båda videorna.</p></div>
-<div><span class="big">2</span><h3>Två videor att posta</h3><p>Var och en fyller hela skärmen där den visas, i full HD. Inga svarta kanter.</p></div>
-<div><span class="big">0</span><h3>Inget att klippa om</h3><p>Båda videorna sparas i Bilder. Öppna TikTok eller YouTube och lägg upp.</p></div>
+<div><div class="pic"><div class="phone mini"><div class="shot tall"><img src="/img/3.webp" alt="" loading="lazy"></div><i></i></div></div><span class="big">1</span><h3>En tagning räcker</h3><p>Du behöver inte filma två gånger. Ditt bästa ögonblick sparas i båda formaten.</p></div>
+<div><div class="pic pair"><div class="shot tall"><img src="/img/3.webp" alt="" loading="lazy"><b>9:16</b></div><div class="shot wide"><img class="face" src="/img/3.webp" alt="" loading="lazy"><b>16:9</b></div></div><span class="big">2</span><h3>Två videor, redo att posta</h3><p>Hela skärmen. Full HD. Inga svarta kanter. Ingen omklippning.</p></div>
+<div><div class="pic pair same2"><div class="shot tall"><img src="/img/back.webp" alt="" loading="lazy"><b>Bakkamera</b></div><div class="shot tall"><img src="/img/front.webp" alt="" loading="lazy"><b>Frontkamera</b></div></div><span class="big">3</span><h3>Natural Look ingår</h3><p>Främre och bakre kameran ger samma utseende. Du ser ut som du.</p></div>
 </div></div></section>
-<section class="band green" id="how"><div class="in"><h2>Från idé till två inlägg</h2><ol>
-<li><h3>Rikta</h3><p>Ramarna visar exakt vad som kommer med i varje video. Dra den orange dit det viktiga händer.</p></li>
-<li><h3>Filma</h3><p>Håll telefonen upprätt och kör. Har du redan en video kan du hämta den i stället.</p></li>
-<li><h3>Posta</h3><p>Appen gör båda videorna i din telefon och sparar dem i Bilder. Inget laddas upp.</p></li>
-</ol></div></section>
-<section class="band end"><div class="in"><h2>Nästa video blir två.</h2><p class="lead">DoubleShot är på väg till iPhone och Android.</p><div class="stores" role="group" aria-label="Ladda ner"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Kommer snart till</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Kommer snart till</small><b>Android</b></span></span></div></div></section>
+<section class="band green" id="how"><div class="in"><div class="film"><div class="phone"><video id="film" src="/film/sv.mp4" poster="/film/sv.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Kort film: rikta kameran, filma, vänd kameran och spara två videor i DoubleShot"></video></div><button id="filmplay" type="button" data-pause="Pausa filmen" data-play="Spela filmen">Spela filmen</button></div><div><h2>Så fungerar det</h2><ol>
+<li><h3>Rikta</h3><p>Ramarna visar exakt vad som kommer med i varje video.</p></li>
+<li><h3>Filma</h3><p>Håll telefonen upprätt och spela in. Båda formaten fångas samtidigt.</p></li>
+<li><h3>Posta</h3><p>Båda videorna sparas i Bilder. Öppna TikTok eller YouTube och posta.</p></li>
+</ol></div></div></section>
+<section class="band end"><div class="in"><h2>Nästa video blir två.</h2><p class="lead">DoubleShot är på väg.</p><div class="stores" role="group" aria-label="Ladda ner"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Kommer snart till</small><b>iPhone</b></span></span><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Kommer snart till</small><b>Android</b></span></span></div></div></section>
 </main>
 <footer><span>© 2026 DoubleShot, Natural Look</span><span>Personerna på bilderna är skapade med AI.</span></footer>
 <script>
@@ -152,6 +174,15 @@ card.classList.replace('away','back');card.offsetWidth;card.classList.remove('ba
 document.getElementById('again').addEventListener('click',turn);
 // Turns to the front camera and back once, when it comes into view.
 new IntersectionObserver(async(seen,o)=>{if(!seen[0].isIntersecting)return;o.disconnect();if(calm)return;await wait(1200);await turn();await wait(2200);await turn()},{threshold:.6}).observe(document.getElementById('turn'));
+}
+{
+const film=document.getElementById('film'),button=document.getElementById('filmplay'),list=document.querySelector('#how ol'),steps=[...list.children],starts=[0,3,9];
+let chosen=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const name=()=>button.textContent=film.paused?button.dataset.play:button.dataset.pause;
+film.addEventListener('play',()=>{list.classList.add('live');name()});film.addEventListener('pause',name);
+film.addEventListener('timeupdate',()=>{const n=starts.filter(s=>film.currentTime>=s).length-1;steps.forEach((el,i)=>el.classList.toggle('now',i===n))});
+button.addEventListener('click',()=>{chosen=film.paused;if(chosen)film.play().catch(()=>{});else film.pause()});
+new IntersectionObserver(seen=>{if(!seen[0].isIntersecting)film.pause();else if(chosen)film.play().catch(()=>{})},{threshold:.4}).observe(film);
 }
 </script>
 </body>
