@@ -76,7 +76,7 @@ input[type=range]{flex:1;accent-color:var(--ink);height:44px;margin:0}
 .small{margin-top:16px;font-size:15px;color:#595959}
 .slow{background:var(--ink);color:#fff}
 .slow .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,7vw,110px);align-items:center}
-.slow .lead{color:#c9c9c9}
+.slow .lead,.slow .small{color:#c9c9c9}
 .slow button{min-height:48px;margin-top:24px;padding:0 24px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .reel{position:relative}.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:24px}
 .speed{position:absolute;left:14px;right:14px;bottom:14px;margin:0;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:24px;background:#000c;font-size:16px;font-weight:600;text-align:center}
@@ -153,7 +153,10 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-conte
 <div><div class="pic pair"><div class="shot tall"><img src="/img/3.webp" alt="" loading="lazy"><b>9:16</b></div><div class="shot wide"><img class="face" src="/img/3.webp" alt="" loading="lazy"><b>16:9</b></div></div><span class="big">2</span><h3>Two videos, ready to post</h3><p>Full screen. Full HD. No black bars. No re-editing.</p></div>
 <div><div class="pic pair same2"><div class="shot tall"><img src="/img/back.webp" alt="" loading="lazy"><b>Rear camera</b></div><div class="shot tall"><img src="/img/front.webp" alt="" loading="lazy"><b>Front camera</b></div></div><span class="big">3</span><h3>Natural Look included</h3><p>Front and rear camera look consistent. You look like you.</p></div>
 </div></div></section>
-
+<section class="band slow"><div class="in">
+<div><h2>Turn a jump into a moment.</h2><p class="lead">Film in slow motion and see what you usually miss: the smile, the hair, the flying sand. Add it to your video and put music on it.</p><button id="slowplay" type="button" data-pause="Pause the film" data-play="Play the film">Play the film</button><p class="small">The film is an illustration made with AI.</p></div>
+<div class="reel"><video id="slow" src="/film/slow.mp4" poster="/film/slow.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A young man jumps on a beach, first at normal speed and then in slow motion."></video><p class="speed" aria-hidden="true"><span class="on">Normal speed</span><span>Slow motion</span></p></div>
+</div></section>
 <section class="band burst"><div class="in">
 <div class="grid" id="series"><img src="/img/series/1.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/2.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/3.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/4.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/5.webp" width="376" height="668" alt="" loading="lazy" class=pick><img src="/img/series/6.webp" width="376" height="668" alt="" loading="lazy" class=pick><img src="/img/series/7.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/8.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/9.webp" width="376" height="668" alt="" loading="lazy"></div>
 <div><h2>One tap. Pick the best shot.</h2><p class="lead">Your phone takes a whole series while you jump, dance or laugh. Keep your favourites, vertical and horizontal.</p><button id="burst" type="button">Take it again</button></div>
@@ -165,7 +168,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-conte
 </ol></div></div></section>
 <section class="band end"><div class="in"><h2>Your next video becomes two.</h2><p class="lead">DoubleShot is on its way.</p><a class="wait" href="mailto:info@doubleshot.pro?subject=Join%20the%20DoubleShot%20waitlist">Join the waitlist <span aria-hidden="true">→</span></a></div></section>
 </main>
-<footer><span>© 2026 DoubleShot, Natural Look</span><a href="mailto:info@doubleshot.pro">info@doubleshot.pro</a><span>The people in the pictures are made with AI.</span></footer>
+<footer><span>© 2026 DoubleShot, Natural Look</span><a href="mailto:info@doubleshot.pro">info@doubleshot.pro</a><span>The people in the pictures and films are made with AI.</span></footer>
 <script>
 {
 const id=n=>document.getElementById(n),range=id('focus'),frame=id('frame'),wide=id('wide'),pause=id('pause');
@@ -194,7 +197,16 @@ document.getElementById('again').addEventListener('click',turn);
 // Turns to the front camera and back once, when it comes into view.
 new IntersectionObserver(async(seen,o)=>{if(!seen[0].isIntersecting)return;o.disconnect();if(calm)return;await wait(1200);await turn();await wait(2200);await turn()},{threshold:.6}).observe(document.getElementById('turn'));
 }
-
+{
+const v=document.getElementById('slow'),b=document.getElementById('slowplay'),marks=[...document.querySelectorAll('.speed span')],show=()=>{b.textContent=v.paused?b.dataset.play:b.dataset.pause};
+// The film holds the jump at normal speed first and then slowed down.
+const NORMAL=1.28;
+v.addEventListener('timeupdate',()=>{const slow=v.currentTime>=NORMAL;marks[0].classList.toggle('on',!slow);marks[1].classList.toggle('on',slow)});
+v.addEventListener('play',show);v.addEventListener('pause',show);
+let stopped=matchMedia('(prefers-reduced-motion:reduce)').matches;
+b.addEventListener('click',()=>{stopped=!v.paused;stopped?v.pause():v.play()});
+new IntersectionObserver(([e])=>{e.isIntersecting?stopped||v.play().catch(()=>{}):v.pause()},{threshold:.4}).observe(v);
+}
 {
 const grid=document.getElementById('series'),shots=[...grid.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 let busy=false;
