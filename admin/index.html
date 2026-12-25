@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://rxyweclqzothzyaddtqt.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Admin – DoubleShot</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<style>
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--soft:#5c5f66;--line:#e2e4e8;--fill:#f3f4f6;--green:#00995a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em}h2{font-size:19px;line-height:1.3}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+header img{width:34px;height:34px;border-radius:9px}header b{flex:1;font-size:18px}
+main{max-width:1240px;margin:0 auto;padding:24px max(2vw,16px) 80px;display:grid;gap:20px}
+.pill{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill:hover{background:var(--fill)}.pill[aria-pressed=true],.pill.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+.soft{color:var(--soft)}.small{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats div,.card{border:1px solid var(--line);border-radius:20px;padding:18px}
+.stats b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.live b,.live{color:var(--green)}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:24px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:grid;gap:14px;align-content:start}
+.map{position:relative;overflow-x:auto}.map svg{display:block;width:100%;min-width:520px;height:auto}
+.dot{cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 8px 24px #0002;font-size:14px;transform:translate(-50%,-115%);white-space:nowrap}
+.land{width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:12px;display:grid;gap:4px}.land:hover,.land.on{background:var(--fill)}
+.two ol{max-height:430px;overflow-y:auto}
+.bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.line{display:flex;justify-content:space-between;gap:12px}.line span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:460px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:left;padding:0 12px 8px 0}td{padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.visit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tag{display:inline-flex;gap:6px;background:var(--fill);border-radius:10px;padding:4px 10px;font-size:14px}
+.empty{text-align:center;padding:48px 16px}
+.door{max-width:420px;margin:8vh auto 0;display:grid;gap:16px}
+.door form,.pass form{display:grid;gap:12px}label{display:grid;gap:6px;font-weight:600}
+input{height:52px;border:1px solid #9aa0a8;border-radius:14px;padding:0 16px;background:#fff;width:100%}
+.door .pill{justify-content:center;min-height:52px;border-radius:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><img src="/icon.png?v=2" alt=""><b>DoubleShot admin</b><button class="pill" id="out" type="button" hidden>Logga ut</button></header>
+<main id="app"><p class="soft">Laddar …</p></main>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

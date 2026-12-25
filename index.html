@@ -118,6 +118,8 @@ ol{list-style:none;padding:0}
 li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;padding:24px 0;border-top:1px solid var(--line)}
 li>svg{width:52px;height:52px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 li p{margin-top:4px;max-width:52ch}
+.own .in{display:flex;gap:clamp(20px,4vw,56px);align-items:center}.own svg{flex:none;width:clamp(72px,12vw,150px);fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.own .lead{max-width:44ch}.own a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(16px,2vw,24px);margin:clamp(28px,4vw,48px) 0 20px}.prices>div{padding:28px;border-radius:24px;background:var(--card);border:2px solid var(--card)}.prices .best{border-color:var(--green)}.prices p{color:var(--soft);margin-top:10px}.prices b{color:#fff;font-size:36px;line-height:1.1;margin-right:6px}.prices .save{color:var(--green);font-weight:600}
 .end{text-align:center}.end .lead{margin-inline:auto}
 .name{font-weight:700;font-size:20px;margin-bottom:10px}
 .join{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px auto 0;max-width:620px}
@@ -174,9 +176,15 @@ nav .home{display:inline-flex;align-items:center;gap:10px}nav .home img{width:36
 <div class="grid" id="series"><img src="/img/series/1.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/2.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/3.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/4.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/5.webp" width="376" height="668" alt="" loading="lazy" class=pick><img src="/img/series/6.webp" width="376" height="668" alt="" loading="lazy" class=pick><img src="/img/series/7.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/8.webp" width="376" height="668" alt="" loading="lazy"><img src="/img/series/9.webp" width="376" height="668" alt="" loading="lazy"></div>
 <div><h2>Ett tryck. Välj den bästa bilden.</h2><p class="lead">Telefonen tar en hel serie medan du hoppar, dansar eller skrattar. Spara favoriterna, både stående och liggande.</p><button id="burst" type="button">Ta serien igen</button></div>
 </div></section>
+<section class="band own"><div class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="13" y="4" width="26" height="44" rx="6"/><path d="m20 27 5 5 9-11"/></svg><div><h2>Ditt innehåll är ditt</h2><p class="lead">Dina videor, bilder och ljud stannar i din telefon. Vi varken sparar eller ser dem.</p><p><a href="/privacy/">Läs mer om integritet</a></p></div></div></section>
+<section class="band" id="price"><div class="in"><h2>Börja gratis</h2><p class="lead">Spara tre videor utan att betala. Foton är alltid gratis. Sedan väljer du själv.</p><div class="prices">
+<div><h3>Månad</h3><p><b>29 kr</b> per månad</p></div>
+<div class="best"><h3>12 månader</h3><p><b>249 kr</b> per år</p><p class="save">Spara 28 %</p></div>
+<div><h3>Lifetime</h3><p><b>599 kr</b> betala en gång</p><p class="save">Spara 42 % jämfört med 3 år per månad</p></div>
+</div><p class="small">Du köper i appen när den är ute. Månad och 12 månader förnyas tills du säger upp. Priset i ditt land visas i appen.</p></div></section>
 <section class="band end"><div class="in"><h2>Kommer snart</h2><p class="lead">Bli först att veta när DoubleShot är här.</p><form class="join" id="join"><label>Din e-postadress<input type="email" name="email" autocomplete="email" required maxlength="200"></label><button>Ställ dig på väntelistan</button></form><p class="told" id="told" role="status" data-ok="Du står på listan. Vi mejlar dig när DoubleShot är här." data-bad="Det gick inte. Kolla uppkopplingen och försök igen."></p><p class="agree">Vi använder bara din e-post för att berätta om DoubleShot. <a href="/privacy/">Integritet</a></p></div></section>
 </main>
-<footer><span>© 2026 DoubleShot, Natural Look</span><a href="mailto:info@doubleshot.pro">info@doubleshot.pro</a><a href="/privacy/">Integritet</a><span>Personerna på bilderna och i filmerna är skapade med AI.</span></footer>
+<footer><span>© 2026 DoubleShot, Natural Look</span><a href="mailto:info@doubleshot.pro">info@doubleshot.pro</a><a href="/privacy/">Integritet</a><a href="/terms/">Villkor</a><span>Personerna på bilderna och i filmerna är skapade med AI.</span></footer>
 <script>
 {
 const id=n=>document.getElementById(n),range=id('focus'),frame=id('frame'),wide=id('wide'),pause=id('pause');
@@ -238,8 +246,9 @@ new IntersectionObserver(seen=>{if(!seen[0].isIntersecting)film.pause();else if(
 const form=document.getElementById('join'),told=document.getElementById('told'),button=form.querySelector('button');
 form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;told.textContent='';
 const body=new URLSearchParams({'entry.1992644782':form.email.value.trim(),'entry.556777203':document.documentElement.lang});
-try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSd3tTIjrnQETnvjJb2qode26aO6niQRDoR3teGeHtxrGIsiQw/formResponse',{method:'POST',mode:'no-cors',body});told.textContent=told.dataset.ok;form.hidden=true}catch{told.textContent=told.dataset.bad;button.disabled=false}});
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSd3tTIjrnQETnvjJb2qode26aO6niQRDoR3teGeHtxrGIsiQw/formResponse',{method:'POST',mode:'no-cors',body});told.textContent=told.dataset.ok;form.hidden=true;dispatchEvent(new Event('waitlist'))}catch{told.textContent=told.dataset.bad;button.disabled=false}});
 }
 </script>
+<script src="/visit.js" defer></script>
 </body>
 </html>
