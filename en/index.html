@@ -18,7 +18,7 @@
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--orange:#ffaa00;--green:#00ff88;--ink:#0a0a0a;--text:#e5e5e5;--soft:#b4b4b4;--card:#1a1a1a;--line:#333}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,figure{margin:0}
 h1,h2,h3{color:#fff}
@@ -124,8 +124,8 @@ li p{margin-top:4px;max-width:52ch}
 .name{font-weight:700;font-size:20px;margin-bottom:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:20px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-@media(max-width:860px){.hero .in,.how .in,.same .in,.burst .in,.slow .in{grid-template-columns:minmax(0,1fr)}.reel{max-width:360px;width:100%}.turn{max-width:320px;width:100%}.demo{max-width:560px}}
-@media(max-width:640px){.move{flex-wrap:wrap;gap:0 14px}.move label{flex:0 0 100%}.wins{grid-template-columns:minmax(0,1fr);gap:36px}nav .how{display:none}}
+@media(max-width:860px){.hero .in,.band.how .in,.same .in,.burst .in,.slow .in{grid-template-columns:minmax(0,1fr)}.reel{max-width:360px;width:100%}.turn{max-width:320px;width:100%}.demo{max-width:560px}}
+@media(max-width:640px){.move{flex-wrap:wrap;gap:0 14px}.move label{flex:0 0 100%}.wins{grid-template-columns:minmax(0,1fr);gap:36px}nav .how{display:none}nav{gap:12px}nav b{font-size:16px;white-space:nowrap}nav .home img{width:32px;height:32px}.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}.store{gap:10px;padding:8px 10px;justify-content:center}.store small{font-size:13px}.store b{font-size:18px}.lead{max-width:none}.demo{max-width:none}.film .phone{max-width:280px}.film,.reel,.turn{margin-inline:auto}li{grid-template-columns:44px minmax(0,1fr);gap:0 14px}li>svg{width:42px;height:42px}.same button,.slow button,.burst button{width:100%}.own .in{flex-direction:column;align-items:flex-start}.wins>div{padding:20px}.pic{height:230px}.mini{margin-inline:auto}footer{flex-direction:column;align-items:flex-start;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stack,.stack img,#frame,.card,.keys em{transition:none}}
 nav .home{display:inline-flex;align-items:center;gap:10px}nav .home img{width:36px;height:36px;border-radius:9px;display:block}
 </style>
@@ -174,7 +174,7 @@ nav .home{display:inline-flex;align-items:center;gap:10px}nav .home img{width:36
 <div><h3>Monthly</h3><p><b>SEK 39</b> per month</p><p class="save">7 days free</p></div>
 <div class="best"><h3>12 months</h3><p><b>SEK 329</b> per year</p><p class="save">7 days free</p><p class="save">Save 29%</p></div>
 <div><h3>Lifetime</h3><p><b>SEK 699</b> pay once</p><p class="save">Save 50% compared with 3 years of monthly</p></div>
-</div><p class="small">You buy in the app once it is out. You get the 7 free days once, for monthly and 12 months. After that you pay the price above, and it renews until you cancel. Cancel at least 24 hours before the 7 days end and you pay nothing. The app shows the price in your country.</p></div></section>
+</div><p class="small">You buy in the app. You get the 7 free days once, for monthly and 12 months. After that you pay the price above, and it renews until you cancel. Cancel at least 24 hours before the 7 days end and you pay nothing. The app shows the price in your country.</p></div></section>
 <section class="band end"><div class="in"><h2>Get DoubleShot</h2><p class="lead">DoubleShot is out now on Android. iPhone is coming soon.</p><div class="stores" role="group" aria-label="Download"><span class="store"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="4.5" fill="none" stroke="#00ff88" stroke-width="3"/><path d="M10.5 6h5" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Coming soon to</small><b>iPhone</b></span></span><a class="store" href="https://play.google.com/store/apps/details?id=pro.doubleshot.app"><svg viewBox="0 0 26 32" aria-hidden="true"><rect x="4" y="1.5" width="18" height="29" rx="3" fill="none" stroke="#ffaa00" stroke-width="3"/><circle cx="13" cy="6.5" r="1.8" fill="#ffaa00"/></svg><span><small>Download for</small><b>Android</b></span></a></div></div></section>
 </main>
 <footer><span>© 2026 DoubleShot, Natural Look</span><a href="mailto:info@doubleshot.pro">info@doubleshot.pro</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><span>The people in the pictures and films are made with AI.</span></footer>
