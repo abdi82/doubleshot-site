@@ -9,12 +9,13 @@
   });
   let from = null;
   try { const host = new URL(document.referrer).hostname; if (host !== location.hostname) from = host.replace(/^www\./, ''); } catch {}
+  const link = new URLSearchParams(location.search).get('k');
   let view = null, shown = 0, since = document.hidden ? 0 : Date.now(), sent = 0;
   const report = () => {
     const spent = Math.round((shown + (since ? Date.now() - since : 0)) / 1000);
     if (view && spent > sent) { sent = spent; send('track_time', { view, spent }).catch(() => {}); }
   };
-  send('track_view', { page: location.pathname.toLowerCase(), came_from: from }).then((r) => r.json()).then((id) => { view = typeof id === 'string' ? id : null; }).catch(() => {});
+  send('track_view', { page: location.pathname.toLowerCase(), came_from: from, ...(link && { link }) }).then((r) => r.json()).then((id) => { view = typeof id === 'string' ? id : null; }).catch(() => {});
   setInterval(() => { if (!document.hidden) report(); }, 30000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { shown += since ? Date.now() - since : 0; since = 0; report(); } else since = Date.now();

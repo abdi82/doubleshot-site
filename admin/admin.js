@@ -1,35 +1,14 @@
 import { COUNTRIES, LAND } from './map.js';
+import { makePages } from './pages.js';
 import { place, summary, time, visits } from './stats.js';
+import { bar, el, flag, land, list, stat, svg, when } from './ui.js';
 
 const API = 'https://rxyweclqzothzyaddtqt.supabase.co', KEY = 'sb_publishable_ygaTMh09xnO2kefkdPTIWA_O0I9pHnO';
-const app = document.getElementById('app'), out = document.getElementById('out');
+const app = document.getElementById('app'), nav = document.getElementById('nav'), menu = document.getElementById('menu');
 const PAGES = { '/': 'Startsidan (svenska)', '/en/': 'Startsidan (engelska)', '/privacy/': 'Integritet (svenska)', '/en/privacy/': 'Integritet (engelska)', '/terms/': 'Villkor (svenska)', '/en/terms/': 'Villkor (engelska)' };
 const DEVICES = { iphone: 'iPhone', android: 'Android', tablet: 'Surfplatta', computer: 'Dator' };
-const CLICKS = { waitlist: 'Ställde sig på väntelistan', iphone: 'Tryckte på ladda ner till iPhone', android: 'Tryckte på ladda ner till Android', mail: 'Tryckte på mejladressen' };
+const CLICKS = { iphone: 'Tryckte på ladda ner till iPhone', android: 'Tryckte på ladda ner till Android', mail: 'Tryckte på mejladressen' };
 const VIEWS = { world: ['Världen', '0 17 1000 394', 1000], europe: ['Europa', '467 50 150 106', 150], africa: ['Afrika', '444 139 223 211', 223] };
-const names = new Intl.DisplayNames(['sv'], { type: 'region' });
-const land = (code) => (code === 'unknown' ? 'Okänt land' : names.of(code));
-const flag = (code) => (code === 'unknown' ? '🌐' : String.fromCodePoint(...[...code].map((c) => 127397 + c.charCodeAt(0))));
-const when = (iso) => new Date(iso).toLocaleString('sv-SE', { dateStyle: 'medium', timeStyle: 'short' });
-
-/** Text always goes in as text, never as code. */
-function el(tag, props = {}, ...kids) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
-    else if (value === true) node.setAttribute(key, '');
-    else if (value != null && value !== false) node.setAttribute(key, value);
-  }
-  node.append(...kids.flat().filter((kid) => kid != null && kid !== false));
-  return node;
-}
-const svg = (tag, props, ...kids) => {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
-  node.append(...kids);
-  return node;
-};
-
 // Signing in
 let session = null;
 const keep = (next) => {
@@ -55,6 +34,11 @@ const read = async (query, from = 0) => {
   if (!answer.ok) throw Object.assign(new Error('read'), { status: answer.status });
   return answer.json();
 };
+/** Saves or removes something as the admin who is signed in. */
+const write = async (method, query, body) => {
+  const answer = await fetch(`${API}/rest/v1/${query}`, { method, headers: { apikey: KEY, authorization: `Bearer ${await token()}`, 'content-type': 'application/json', prefer: 'return=minimal' }, body: body && JSON.stringify(body) });
+  if (!answer.ok) throw Object.assign(new Error('write'), { status: answer.status });
+};
 const readAll = async (query, most = 50000) => {
   const rows = [];
   for (let from = 0; from < most; from += 1000) {
@@ -66,7 +50,7 @@ const readAll = async (query, most = 50000) => {
 };
 
 function door(note = '') {
-  out.hidden = true;
+  nav.hidden = menu.hidden = true;
   const told = el('p', { role: 'status', class: 'soft' }, note);
   const email = el('input', { type: 'email', name: 'email', autocomplete: 'username', required: true });
   const password = el('input', { type: 'password', name: 'password', autocomplete: 'current-password' });
@@ -137,10 +121,6 @@ function map(lands) {
   return wrap;
 }
 
-const list = (title, rows, empty) => el('section', { class: 'card' }, el('h2', {}, title),
-  rows.length ? el('ul', {}, rows.map(([name, n]) => el('li', { class: 'line' }, el('span', {}, name), el('b', {}, String(n))))) : el('p', { class: 'soft' }, empty));
-const stat = (name, value, note, live) => el('div', { class: live ? 'live' : null }, el('span', { class: 'soft small' }, name), el('b', {}, value), note && el('span', { class: 'soft small' }, note));
-
 function draw() {
   const { rows, days, code } = state, s = summary(rows), who = visits(rows, code), known = s.lands.filter((l) => l.code !== 'unknown');
   const most = Math.max(1, ...s.lands.map((l) => l.views)), counts = new Map();
@@ -164,23 +144,40 @@ function draw() {
   app.replaceChildren(head, numbers, ...(rows.length ? [where(), pages(),
     el('div', { class: 'three' }, list('Vad de tryckte på', Object.entries(CLICKS).filter(([k]) => counts.get(k)).map(([k, text]) => [text, counts.get(k)]), 'Inga tryck i perioden.'),
       list('Varifrån de kom', s.sources.slice(0, 12), 'Alla gick direkt till sidan.'), list('Enheter', s.devices.map(([k, n]) => [DEVICES[k] ?? k, n]), '')), latest()] : [empty]),
-    el('section', { class: 'card' }, el('h2', {}, 'Nedladdningar och köp'), el('p', { class: 'soft' }, 'Apple och Google visar dem i sina egna sidor.'),
-      el('div', { class: 'row' }, el('a', { class: 'pill', href: 'https://appstoreconnect.apple.com/analytics/app/6851908887', target: '_blank', rel: 'noreferrer' }, 'iPhone hos Apple'), el('a', { class: 'pill', href: 'https://play.google.com/console/', target: '_blank', rel: 'noreferrer' }, 'Android hos Google'))),
-    secret, el('p', { class: 'soft small' }, 'Besöken räknas utan kakor, namn eller IP-adresser. Samma person två olika dagar räknas som två besökare. Robotar och de som valt att inte spåras räknas inte.'));
+    el('p', { class: 'soft small' }, 'Besöken räknas utan kakor, namn eller IP-adresser. Samma person två olika dagar räknas som två besökare. Robotar och de som valt att inte spåras räknas inte.'));
 }
-const bar = (part) => { const i = el('i'); i.style.width = `${Math.max(3, part * 100)}%`; return el('span', { class: 'bar' }, i); };
+// The menu
+const MENU = [['Översikt', [['', 'Hem']]],
+  ['Användare & intäkter', [['anvandare', 'Användare'], ['prenumerationer', 'Prenumerationer'], ['lifetime', 'Lifetime-köp'], ['intakter', 'Intäkter']]],
+  ['App', [['nedladdningar', 'Nedladdningar'], ['aktiva', 'Aktiva användare'], ['krascher', 'Krasch-rapporter', 'senare']]],
+  ['Marknadsföring', [['kampanjer', 'Kampanjer']]],
+  ['System', [['installningar', 'Inställningar']]]];
+const pages = makePages({ read, readAll, write, secret, again: () => load(), email: async () => (await auth('user', null, { method: 'GET', headers: { authorization: `Bearer ${await token()}` } })).email });
+const route = () => { const name = location.hash.replace(/^#\//, ''); return Object.hasOwn(pages, name) ? name : ''; };
+const open = (yes) => { nav.classList.toggle('open', yes); menu.setAttribute('aria-expanded', String(yes)); };
+function drawMenu() {
+  const now = route();
+  nav.replaceChildren(...MENU.map(([title, links], i) => el('div', {}, el('h2', {}, title), el('ul', {}, links.map(([name, text, later]) => el('li', {}, el('a', { href: `#/${name}`, 'aria-current': name === now ? 'page' : null }, text, later && el('span', { class: 'soft small' }, later)))),
+    i === MENU.length - 1 && el('li', {}, el('button', { type: 'button', onclick: leave }, 'Logga ut'))))));
+}
+menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
 
 let turn = 0;
 async function load() {
-  const mine = ++turn, since = new Date(Date.now() - state.days * 86400000).toISOString();
+  const mine = ++turn, name = route(), since = new Date(Date.now() - state.days * 86400000).toISOString();
   try {
+    if (name) {
+      const shown = await pages[name]();
+      if (mine === turn) app.replaceChildren(...shown.filter(Boolean));
+      return;
+    }
     const [rows, clicks] = await Promise.all([readAll(`page_views?select=created_at,updated_at,path,referrer,device,country,visitor,seconds&created_at=gte.${since}&order=created_at.desc,id`), readAll(`clicks?select=name,created_at&created_at=gte.${since}&order=created_at.desc,id`)]);
     if (mine !== turn) return;
     Object.assign(state, { rows, clicks });
     draw();
   } catch (e) {
     if (mine !== turn) return;
-    if (e.status === 400 || e.status === 401 || e.status === 403) { keep(null); door('Du har loggats ut. Logga in igen.'); } else if (!state.rows.length) app.replaceChildren(el('p', {}, 'Siffrorna gick inte att hämta. Ladda om sidan.'));
+    if (e.status === 400 || e.status === 401 || e.status === 403) { clearInterval(clock); keep(null); door('Du har loggats ut. Logga in igen.'); } else if (name || !state.rows.length) app.replaceChildren(el('p', {}, 'Siffrorna gick inte att hämta. Ladda om sidan.'));
   }
 }
 
@@ -190,21 +187,27 @@ async function start() {
     if (!(await read('admins?select=user_id')).length) { keep(null); return door('Det här kontot har inte tillgång till admin.'); }
   } catch { keep(null); return door('Logga in igen.'); }
   localStorage.setItem('ds-admin', '1');
-  out.hidden = false;
+  nav.hidden = menu.hidden = false;
+  drawMenu();
   clearInterval(clock);
-  // Not while someone is typing a new password.
-  clock = setInterval(() => { if (!document.hidden && session && !secret.contains(document.activeElement)) load(); }, 60000);
+  // Not while someone is writing or choosing something.
+  clock = setInterval(() => { if (!document.hidden && session && !['INPUT', 'SELECT'].includes(document.activeElement?.tagName)) load(); }, 60000);
   load();
 }
-out.addEventListener('click', async () => {
+async function leave() {
   clearInterval(clock); turn++;
   await auth('logout?scope=local', null, { headers: { authorization: `Bearer ${session?.access}` } }).catch(() => {});
   keep(null); Object.assign(state, { rows: [], clicks: [] }); door('Du är utloggad.');
+}
+addEventListener('hashchange', () => {
+  open(false);
+  if (!session) return;
+  drawMenu(); app.replaceChildren(el('p', { class: 'soft' }, 'Laddar …')); scrollTo(0, 0); load();
 });
 
 // Coming from the link in the mail
 const back = new URLSearchParams(location.hash.slice(1));
-if (location.hash) history.replaceState(null, '', location.pathname);
+if (location.hash && !location.hash.startsWith('#/')) history.replaceState(null, '', location.pathname);
 if (back.get('access_token')) { keep(Object.fromEntries(back)); start(); }
 else if (back.get('error')) door('Länken har redan använts eller är för gammal. Skicka en ny.');
 else {

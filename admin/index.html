@@ -49,12 +49,26 @@ th{font-weight:500;color:var(--soft);font-size:14px;text-align:left;padding:0 12
 .door form,.pass form{display:grid;gap:12px}label{display:grid;gap:6px;font-weight:600}
 input{height:52px;border:1px solid #9aa0a8;border-radius:14px;padding:0 16px;background:#fff;width:100%}
 .door .pill{justify-content:center;min-height:52px;border-radius:14px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}}
+.shell{display:flex;align-items:start}.shell main{flex:1}
+nav{flex:0 0 236px;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:24px 12px 24px max(1vw,16px);display:grid;gap:18px}
+nav h2{font-size:13px;font-weight:500;color:var(--soft);padding:0 12px 4px}
+nav a,nav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;font-weight:500;text-align:left;text-decoration:none}
+nav a:hover,nav button:hover{background:var(--fill)}nav a[aria-current]{background:var(--ink);color:#fff}nav a[aria-current] .soft{color:#d5d8dd}
+#menu{display:none}
+.note{background:var(--fill)}
+select{font:inherit;color:inherit;height:44px;border:1px solid #9aa0a8;border-radius:14px;padding:0 12px;background:#fff}
+.line-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.line-form label{flex:1 1 260px}.line-form .pill{min-height:52px;border-radius:14px}
+.pick{display:flex;align-items:center;gap:8px;font-weight:500}
+.campaign p{overflow-wrap:anywhere}
+@media(max-width:860px){#menu{display:inline-flex}.shell{display:block}nav{display:none;position:static;max-height:none;border-bottom:1px solid var(--line);padding:16px}nav.open{display:grid}nav a,nav button{min-height:46px}.two{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header><img src="/icon.png?v=2" alt=""><b>DoubleShot admin</b><button class="pill" id="out" type="button" hidden>Logga ut</button></header>
+<header><img src="/icon.png?v=2" alt=""><b>DoubleShot admin</b><button class="pill" id="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Meny</button></header>
+<div class="shell">
+<nav id="nav" aria-label="Admin" hidden></nav>
 <main id="app"><p class="soft">Laddar …</p></main>
+</div>
 <script type="module" src="/admin/admin.js"></script>
 </body>
 </html>
