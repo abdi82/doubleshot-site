@@ -25,5 +25,4 @@
     const what = link.href.includes('apps.apple.com') ? 'iphone' : link.href.includes('play.google.com') ? 'android' : link.href.startsWith('mailto:') ? 'mail' : null;
     if (what) send('track_click', { what }).catch(() => {});
   });
-  addEventListener('waitlist', () => send('track_click', { what: 'waitlist' }).catch(() => {}));
 })();

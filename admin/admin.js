@@ -148,7 +148,7 @@ function draw() {
   const head = el('div', { class: 'row between' }, el('div', {}, el('h1', {}, 'Besökare'), el('p', { class: 'soft' }, 'Vilka som besöker doubleshot.pro, varifrån, och vad de tittar på.')),
     el('div', { class: 'row', role: 'group', 'aria-label': 'Period' }, [[1, '24 timmar'], [7, '7 dagar'], [30, '30 dagar']].map(([n, text]) => el('button', { class: 'pill', type: 'button', 'aria-pressed': String(days === n), onclick: () => { state.days = n; state.code = null; load(); } }, text))));
   const numbers = el('div', { class: 'stats' }, stat('Här just nu', String(s.online), 'senaste 5 minuterna', s.online > 0), stat('Besökare', String(s.people), 'unika per dag'), stat('Sidvisningar', String(s.views)),
-    stat('Tid per besökare', time(s.each), 'i snitt'), stat('Länder', String(known.length)), stat('Väntelistan', String(counts.get('waitlist') ?? 0), 'nya i perioden'));
+    stat('Tid per besökare', time(s.each), 'i snitt'), stat('Länder', String(known.length)), stat('Ladda ner', String((counts.get('iphone') ?? 0) + (counts.get('android') ?? 0)), 'tryck i perioden'));
   const empty = el('section', { class: 'card empty' }, el('h2', {}, 'Inga besök än'), el('p', { class: 'soft' }, 'Här syns besöken så fort någon öppnar doubleshot.pro. Dina egna besök räknas inte.'));
   const where = () => el('section', { class: 'card' }, el('div', { class: 'two' },
     el('div', {}, el('div', { class: 'row between' }, el('div', { class: 'row', role: 'group', 'aria-label': 'Del av kartan' }, Object.entries(VIEWS).map(([key, [text]]) => el('button', { class: 'pill', type: 'button', 'aria-pressed': String(state.view === key), onclick: () => { state.view = key; draw(); } }, text))),
