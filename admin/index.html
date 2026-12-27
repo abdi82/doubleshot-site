@@ -58,9 +58,10 @@ nav a:hover,nav button:hover{background:var(--fill)}nav a[aria-current]{backgrou
 .note{background:var(--fill)}
 select{font:inherit;color:inherit;height:44px;border:1px solid #9aa0a8;border-radius:14px;padding:0 12px;background:#fff}
 .line-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.line-form label{flex:1 1 260px}.line-form .pill{min-height:52px;border-radius:14px}
+.line-form .narrow{flex:0 1 190px}.line-form select{height:52px;width:100%}
 .pick{display:flex;align-items:center;gap:8px;font-weight:500}
 .campaign p{overflow-wrap:anywhere}
-@media(max-width:860px){#menu{display:inline-flex}.shell{display:block}nav{display:none;position:static;max-height:none;border-bottom:1px solid var(--line);padding:16px}nav.open{display:grid}nav a,nav button{min-height:46px}.two{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.line-form .narrow{flex:1 1 100%}#menu{display:inline-flex}.shell{display:block}nav{display:none;position:static;max-height:none;border-bottom:1px solid var(--line);padding:16px}nav.open{display:grid}nav a,nav button{min-height:46px}.two{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

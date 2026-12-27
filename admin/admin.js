@@ -39,6 +39,12 @@ const write = async (method, query, body) => {
   const answer = await fetch(`${API}/rest/v1/${query}`, { method, headers: { apikey: KEY, authorization: `Bearer ${await token()}`, 'content-type': 'application/json', prefer: 'return=minimal' }, body: body && JSON.stringify(body) });
   if (!answer.ok) throw Object.assign(new Error('write'), { status: answer.status });
 };
+/** Asks one of our own functions on the server to do something. */
+const run = async (name, body) => {
+  const answer = await fetch(`${API}/functions/v1/${name}`, { method: 'POST', headers: { apikey: KEY, authorization: `Bearer ${await token()}`, 'content-type': 'application/json' }, body: JSON.stringify(body) }), data = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw Object.assign(new Error('run'), { status: answer.status, data });
+  return data;
+};
 const readAll = async (query, most = 50000) => {
   const rows = [];
   for (let from = 0; from < most; from += 1000) {
@@ -150,9 +156,9 @@ function draw() {
 const MENU = [['Översikt', [['', 'Hem']]],
   ['Användare & intäkter', [['anvandare', 'Användare'], ['prenumerationer', 'Prenumerationer'], ['lifetime', 'Lifetime-köp'], ['intakter', 'Intäkter']]],
   ['App', [['nedladdningar', 'Nedladdningar'], ['aktiva', 'Aktiva användare'], ['krascher', 'Krasch-rapporter', 'senare']]],
-  ['Marknadsföring', [['kampanjer', 'Kampanjer']]],
+  ['Marknadsföring', [['influencers', 'Influencers'], ['kampanjer', 'Kampanjer']]],
   ['System', [['installningar', 'Inställningar']]]];
-const pages = makePages({ read, readAll, write, secret, again: () => load(), email: async () => (await auth('user', null, { method: 'GET', headers: { authorization: `Bearer ${await token()}` } })).email });
+const pages = makePages({ read, readAll, write, run, secret, again: () => load(), email: async () => (await auth('user', null, { method: 'GET', headers: { authorization: `Bearer ${await token()}` } })).email });
 const route = () => { const name = location.hash.replace(/^#\//, ''); return Object.hasOwn(pages, name) ? name : ''; };
 const open = (yes) => { nav.classList.toggle('open', yes); menu.setAttribute('aria-expanded', String(yes)); };
 function drawMenu() {

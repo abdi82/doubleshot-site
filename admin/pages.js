@@ -1,4 +1,5 @@
 // Every page in the menu except the first one. Each gets what it needs from the database and gives back what to show.
+import { influencers } from './influencers.js';
 import { daily, income, lifetimes, plans, slug } from './sales.js';
 import { el, flag, land, list, out, stat, table, top, when } from './ui.js';
 
@@ -13,7 +14,7 @@ const month = (text) => new Date(`${text}-15T12:00:00`).toLocaleDateString('sv-S
 const place = (code) => `${flag(code)} ${land(code)}`;
 const since = (days) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 
-export function makePages({ read, readAll, write, email, secret, again }) {
+export function makePages({ read, readAll, write, run, email, secret, again }) {
   const events = () => readAll('purchases?select=id,at,store,product,kind,amount,currency,country,line&order=at.desc,id');
   const days = (n) => readAll(`store_days?select=day,store,kind,country,count&day=gte.${since(n)}&order=day.desc,store,kind,country`);
   const connected = async (what) => { const names = (await read('sources?select=name')).map((s) => s.name); return { iphone: names.includes(`iphone-${what}`), android: names.includes(`android-${what}`) }; };
@@ -87,7 +88,9 @@ export function makePages({ read, readAll, write, email, secret, again }) {
     el('section', { class: 'card note' }, el('h2', {}, 'Finns redan hos butikerna'), el('p', {}, 'Apple och Google samlar krascher från telefoner där ägaren har godkänt det.'), el('div', { class: 'row' }, out('Öppna Apple', APPLE), out('Öppna Google Play', GOOGLE)))];
 
   async function campaigns() {
-    const [all, views, clicks] = await Promise.all([readAll('campaigns?select=id,name,created_at&order=created_at.desc,id'), readAll('page_views?select=campaign,visitor&campaign=not.is.null&order=id'), readAll('clicks?select=campaign,name&campaign=not.is.null&order=id')]);
+    const [every, views, clicks] = await Promise.all([readAll('campaigns?select=id,name,created_at,influencers(id)&order=created_at.desc,id'), readAll('page_views?select=campaign,visitor&campaign=not.is.null&order=id'), readAll('clicks?select=campaign,name&campaign=not.is.null&order=id')]);
+    // Influencers have a page of their own.
+    const all = every.filter((c) => !c.influencers);
     const told = el('p', { role: 'status', class: 'soft' }), name = el('input', { maxlength: 80, required: true, placeholder: 'Till exempel TikTok januari' });
     const lang = el('select', {}, el('option', { value: '' }, 'Svenska sidan'), el('option', { value: 'en/' }, 'Engelska sidan'));
     const address = (id, path = '') => `https://doubleshot.pro/${path}?k=${id}`;
@@ -120,5 +123,5 @@ export function makePages({ read, readAll, write, email, secret, again }) {
       list('Kopplingar', [['Köp från Apple', yes(buys.iphone)], ['Köp från Google', yes(buys.android)], ['Nedladdningar och aktiva från Apple', yes(numbers.iphone)], ['Nedladdningar och aktiva från Google', yes(numbers.android)]], '')];
   }
 
-  return { anvandare: users, prenumerationer: subscriptions, lifetime, intakter: revenue, nedladdningar: downloads, aktiva: active, krascher: crashes, kampanjer: campaigns, installningar: settings };
+  return { anvandare: users, prenumerationer: subscriptions, lifetime, intakter: revenue, nedladdningar: downloads, aktiva: active, krascher: crashes, kampanjer: campaigns, influencers: () => influencers({ readAll, write, run, again }), installningar: settings };
 }

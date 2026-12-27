@@ -9,7 +9,8 @@
   });
   let from = null;
   try { const host = new URL(document.referrer).hostname; if (host !== location.hostname) from = host.replace(/^www\./, ''); } catch {}
-  const link = new URLSearchParams(location.search).get('k');
+  // An influencer's page says itself whose it is.
+  const link = document.documentElement.dataset.link ?? new URLSearchParams(location.search).get('k');
   let view = null, shown = 0, since = document.hidden ? 0 : Date.now(), sent = 0;
   const report = () => {
     const spent = Math.round((shown + (since ? Date.now() - since : 0)) / 1000);
